@@ -134,7 +134,15 @@ class Collection {
         body: JSON.stringify(payload),
       });
 
-      const results = data?.results || data || [];
+      // ZeroDB's VectorSearchResult envelope is
+      // {vectors: [...], total_count: N, search_time_ms: F}.
+      // This previously read `data?.results || data`, so with a real response
+      // `data?.results` was undefined, it fell back to the envelope OBJECT, and
+      // the Array.isArray guard below silently turned that into [] — every
+      // query returned zero matches with no error. get() already read
+      // `data?.vectors` correctly; the two paths had drifted apart.
+      // Root cause tracked at AINative-Studio/core#11341.
+      const results = data?.vectors || data?.results || data || [];
       const resultArr = Array.isArray(results) ? results : [];
 
       allIds.push(resultArr.map((r) => r.vector_id || r.id || ""));
