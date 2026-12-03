@@ -1,7 +1,7 @@
 {
   "name": "chromadb-zerodb",
   "version": "1.0.1",
-  "description": "Drop-in ChromaDB replacement backed by ZeroDB cloud vectors. No Docker, no setup — just import and go.",
+  "description": "Drop-in ChromaDB replacement backed by ZeroDB cloud vectors. No Docker, no setup \u2014 just import and go.",
   "main": "index.cjs",
   "module": "index.js",
   "type": "module",
@@ -18,7 +18,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test tests/basic.test.js",
+    "test": "node --test \"tests/**/*.test.js\"",
     "prepublishOnly": "npm test"
   },
   "keywords": [
