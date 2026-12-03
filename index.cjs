@@ -40,8 +40,12 @@ function authHeaders(apiKey) {
   return { Authorization: `Bearer ${apiKey}` };
 }
 
+// The vector routes live under /api/v1/public/zerodb/{projectId}/database/...
+// NOT /api/v1/public/projects/... — that prefix serves only PostgreSQL routes
+// (6 in the OpenAPI schema, none for vectors) and 404s with a 404 control, so
+// every vector read and write silently failed. Refs #4
 function vectorsBasePath(projectId) {
-  return `/api/v1/public/projects/${projectId}/database/vectors`;
+  return `/api/v1/public/zerodb/${projectId}/database/vectors`;
 }
 
 class Collection {
